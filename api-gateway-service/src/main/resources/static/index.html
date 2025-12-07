@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health & Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <header>
+        <h1>Health & Fitness Tracker</h1>
+        <p class="subtitle">Profile · Activity · Progress · Nutrition · Notifications</p>
+    </header>
+
+    <!-- Global user id -->
+    <section class="user-section">
+        <label>User ID:
+            <input type="number" id="userIdInput" value="1" min="1">
+        </label>
+    </section>
+
+    <button id="loadAllUsersBtn">Load All Users</button>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Display Name</th>
+            <th>Age</th>
+            <th>Height (cm)</th>
+            <th>Current Weight (kg)</th>
+        </tr>
+        </thead>
+        <tbody id="usersTableBody">
+        <!-- rows will be filled by JS -->
+        </tbody>
+    </table>
+
+
+
+    <main class="grid">
+        <!-- USER PROFILE (user-service) -->
+        <section class="card">
+            <h2>User Profile</h2>
+            <form id="profileForm">
+                <label>Display Name
+                    <input type="text" id="displayName" required>
+                </label>
+                <label>Age
+                    <input type="number" id="age" required>
+                </label>
+                <label>Height (cm)
+                    <input type="number" id="heightCm" step="0.1" required>
+                </label>
+                <label>Current Weight (kg)
+                    <input type="number" id="currentWeightKg" step="0.1" required>
+                </label>
+                <label>Target Weight (kg)
+                    <input type="number" id="targetWeightKg" step="0.1" required>
+                </label>
+                <label>Activity Level
+                    <select id="activityLevel">
+                        <option value="SEDENTARY">Sedentary</option>
+                        <option value="LIGHT">Light</option>
+                        <option value="MODERATE" selected>Moderate</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </label>
+                <button type="submit">Save Profile</button>
+            </form>
+            <button id="loadProfileBtn" class="secondary-btn">Load Profile</button>
+            <p id="profileMessage" class="message"></p>
+        </section>
+
+        <!-- ACTIVITY (activity-service) -->
+        <section class="card">
+            <h2>Log Activity</h2>
+            <form id="activityForm">
+                <label>Date
+                    <input type="date" id="activityDate">
+                </label>
+                <label>Type
+                    <select id="activityType">
+                        <option value="WALK">Walk</option>
+                        <option value="RUN">Run</option>
+                        <option value="CYCLING">Cycling</option>
+                        <option value="GYM">Gym</option>
+                        <option value="SWIM">Swim</option>
+                        <option value="YOGA">Yoga</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </label>
+                <label>Duration (min)
+                    <input type="number" id="durationMinutes">
+                </label>
+                <label>Steps
+                    <input type="number" id="steps">
+                </label>
+                <label>Calories
+                    <input type="number" id="calories">
+                </label>
+                <button type="submit">Save Activity</button>
+            </form>
+            <p id="activityMessage" class="message"></p>
+
+            <h3>Daily Activity Summary</h3>
+            <label>Date
+                <input type="date" id="summaryDate">
+            </label>
+            <button id="loadSummaryBtn" class="secondary-btn">Load Activity Summary</button>
+            <div class="summary-box">
+                <p><strong>Date:</strong> <span id="summaryDateText">-</span></p>
+                <p><strong>Steps:</strong> <span id="summarySteps">0</span></p>
+                <p><strong>Calories:</strong> <span id="summaryCalories">0</span></p>
+                <p><strong>Duration:</strong> <span id="summaryDuration">0</span> min</p>
+            </div>
+        </section>
+
+        <!-- PROGRESS (progress-service) -->
+        <section class="card">
+            <h2>Weight & BMI</h2>
+            <form id="weightForm">
+                <label>Date
+                    <input type="date" id="weightDate">
+                </label>
+                <label>Weight (kg)
+                    <input type="number" id="weightKg" step="0.1" required>
+                </label>
+                <button type="submit">Add Weight Entry</button>
+            </form>
+            <button id="loadProgressBtn" class="secondary-btn">Load Progress Summary</button>
+            <div class="summary-box">
+                <p><strong>Latest Weight:</strong> <span id="latestWeight">-</span> kg</p>
+                <p><strong>BMI:</strong> <span id="bmi">-</span></p>
+                <p><strong>Change (7 days):</strong> <span id="weightChange">-</span> kg</p>
+            </div>
+            <p id="progressMessage" class="message"></p>
+        </section>
+
+        <!-- NUTRITION (nutrition-service) -->
+        <section class="card">
+            <h2>Nutrition</h2>
+            <form id="mealForm">
+                <label>Meal Date
+                    <input type="date" id="mealDate">
+                </label>
+                <label>Meal Type
+                    <select id="mealType">
+                        <option value="BREAKFAST">Breakfast</option>
+                        <option value="LUNCH">Lunch</option>
+                        <option value="DINNER">Dinner</option>
+                        <option value="SNACK">Snack</option>
+                    </select>
+                </label>
+                <label>Calories
+                    <input type="number" id="mealCalories">
+                </label>
+                <label>Protein (g)
+                    <input type="number" id="mealProtein">
+                </label>
+                <label>Carbs (g)
+                    <input type="number" id="mealCarbs">
+                </label>
+                <label>Fat (g)
+                    <input type="number" id="mealFat">
+                </label>
+                <label>Notes
+                    <textarea id="mealNotes" rows="2"></textarea>
+                </label>
+                <button type="submit">Save Meal</button>
+            </form>
+            <p id="mealMessage" class="message"></p>
+
+            <h3>Daily Nutrition Summary</h3>
+            <label>Date
+                <input type="date" id="nutritionSummaryDate">
+            </label>
+            <button id="loadNutritionSummaryBtn" class="secondary-btn">Load Nutrition Summary</button>
+            <div class="summary-box">
+                <p><strong>Date:</strong> <span id="nutritionSummaryDateText">-</span></p>
+                <p><strong>Total Calories:</strong> <span id="totalCalories">0</span></p>
+                <p><strong>Protein:</strong> <span id="totalProtein">0</span> g</p>
+                <p><strong>Carbs:</strong> <span id="totalCarbs">0</span> g</p>
+                <p><strong>Fat:</strong> <span id="totalFat">0</span> g</p>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS (notification-service) -->
+        <section class="card">
+            <h2>Email Notifications</h2>
+            <form id="testEmailForm">
+                <label>Recipient Email
+                    <input type="email" id="recipientEmail" required>
+                </label>
+                <label>Subject
+                    <input type="text" id="emailSubject" value="Fitness Tracker Test Email">
+                </label>
+                <label>Message
+                    <textarea id="emailBody" rows="3">This is a test email from Fitness Tracker.</textarea>
+                </label>
+                <button type="submit">Send Test Email</button>
+            </form>
+            <p id="emailMessage" class="message"></p>
+
+            <hr>
+
+            <h3>Send Weekly Progress Email</h3>
+            <p>This calls notification-service which in turn calls progress-service to include BMI / weight info.</p>
+            <button id="sendWeeklyProgressBtn" class="secondary-btn">
+                Send Weekly Progress Email for this User
+            </button>
+            <p id="weeklyEmailMessage" class="message"></p>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
