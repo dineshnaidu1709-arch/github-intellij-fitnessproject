@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="activity-service" />
+        <module name="api-gateway-service" />
+        <module name="progress-service" />
+        <module name="nutrition-service" />
+        <module name="user-service" />
+        <module name="discovery-service" />
+        <module name="notification-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="activity-service (1)" target="21" />
+      <module name="web-frontend" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="activity-service" options="-parameters" />
+      <module name="activity-service (1)" options="-parameters" />
+      <module name="api-gateway-service" options="-parameters" />
+      <module name="discovery-service" options="-parameters" />
+      <module name="notification-service" options="-parameters" />
+      <module name="nutrition-service" options="-parameters" />
+      <module name="progress-service" options="-parameters" />
+      <module name="user-service" options="-parameters" />
+      <module name="web-frontend" options="-parameters" />
+    </option>
+  </component>
+</project>
